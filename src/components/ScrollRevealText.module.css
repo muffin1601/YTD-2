@@ -1,0 +1,113 @@
+/* ============================================
+   ScrollRevealText — word-by-word highlight
+   Dark architectural theme
+   ============================================ */
+
+.root {
+  position: relative;
+  /* tall enough for the scroll-linked reveal to feel deliberate */
+  height: 200vh;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* ------- STICKY PANEL ------- */
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+/* ------- SMALL CORNER LABEL ------- */
+.label {
+  position: absolute;
+  top: 60px;
+  left: 60px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  z-index: 20;
+}
+
+/* .bgText removed in favor of DynamicGridBackground */
+
+/* ------- PARAGRAPH CONTAINER ------- */
+.paragraphWrap {
+  max-width: 1100px;
+  /* Shifted right to mirror Hero's asymmetric content / Process headers */
+  margin-left: clamp(0%, 15vw, 240px);
+  position: relative;
+  z-index: 10;
+}
+
+.paragraph {
+  font-size: clamp(1.8rem, 3.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  margin: 0 0 2.5rem 0;
+  /* words are spans inside, each controlled by JS opacity */
+}
+
+/* Each word span */
+.word {
+  display: inline;
+  /* transition handled via framer-motion style prop */
+  transition: color 0.15s ease;
+  white-space: pre-wrap;
+}
+
+/* ------- PILL CTA BUTTON ------- */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: transparent;
+  color: var(--foreground);
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  margin-top: 40px;
+}
+
+.cta span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.ctaIcon {
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.cta:hover .ctaIcon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+
+.ctaIcon svg {
+  width: 22px;
+  height: 22px;
+}

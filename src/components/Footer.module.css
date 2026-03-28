@@ -1,0 +1,197 @@
+.root {
+  background-color: var(--background);
+  color: var(--foreground);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+}
+
+/* =========================
+   CLEAN HEADER
+========================= */
+.ctaArea {
+  padding: 60px 60px 40px;
+}
+
+.ctaTitle {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #fff;
+  margin: 0;
+  text-transform: lowercase;
+}
+
+.ctaLabel {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* =========================
+   GRID / FORM
+========================= */
+.grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  width: 100%;
+  border-top: 1px solid var(--border);
+}
+
+.col {
+  padding: 40px 60px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.col:last-child {
+  border-right: none;
+}
+
+.colLabel {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+/* ENQUIRY FORM */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.inputField input,
+.inputField textarea {
+  width: 100%;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.inputField input:focus,
+.inputField textarea:focus {
+  border-bottom-color: var(--accent);
+}
+
+.submitBtn {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  color: var(--accent);
+  border: none;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  padding: 0;
+  width: fit-content;
+}
+
+.submitBtn:hover {
+  opacity: 0.7;
+}
+
+/* STUDIO INFO */
+.brandName {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.address {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 260px;
+  margin-bottom: 25px;
+}
+
+.socialMinimal {
+  margin-top: auto;
+  display: flex;
+  gap: 20px;
+}
+
+.socialMinimal a {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--foreground);
+  opacity: 1;
+}
+
+.socialMinimal a:hover {
+  color: var(--accent);
+}
+
+/* LOCATION */
+.city {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.locationItem {
+  margin-bottom: 25px;
+}
+
+/* BOTTOM */
+.bottom {
+  padding: 30px 60px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.legal {
+  display: flex;
+  gap: 30px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .col {
+    padding: 30px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .ctaArea {
+    padding: 40px 30px;
+  }
+  .bottom {
+    padding: 30px;
+    flex-direction: column;
+    gap: 15px;
+  }
+}

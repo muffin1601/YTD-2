@@ -1,0 +1,178 @@
+
+
+.root { 
+  position: relative;
+  /* 100vh sticky + 3 slides + end section */
+  height: 500vh;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* ------- STICKY PANEL ------- */
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* ------- TITLE THAT SCALES DOWN OFF THE TOP ------- */
+.headlineWrap {
+  position: absolute;
+  top: 50%; /* Center the entry title like other sections */
+  left: 5vw;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.premiumLabel {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 20px;
+}
+
+.headline {
+  font-size: clamp(2.5rem, 6vw, 7rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--foreground);
+}
+
+/* ------- SLIDE LAYOUT ------- */
+.slidesWrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Allow scroll events to pass through to the document */
+  pointer-events: none;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5vw;
+  gap: 4vw;
+  /* Re-enable pointer events on the slide itself */
+  pointer-events: auto;
+}
+
+/* ------- MAIN IMAGE ------- */
+.mainImageWrap {
+  position: relative;
+  width: clamp(300px, 48vw, 760px);
+  height: clamp(380px, 65vh, 900px);
+  border-radius: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.mainImage {
+  object-fit: cover;
+}
+
+/* ------- THUMBNAIL (corner) ------- */
+.thumbWrap {
+  position: absolute;
+  width: clamp(90px, 10vw, 160px);
+  height: clamp(90px, 10vw, 160px);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  z-index: 20;
+}
+
+.thumbTopLeft {
+  top: 6vh;
+  left: 6vw;
+}
+
+.thumbBottomRight {
+  bottom: 10vh;
+  right: 28vw;
+}
+
+.thumbImage {
+  object-fit: cover;
+}
+
+/* ------- RIGHT CONTENT BLOCK ------- */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 340px;
+  flex-shrink: 0;
+}
+
+.slideNum {
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.45;
+  letter-spacing: 0.05em;
+}
+
+.slideText {
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.slideLink {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.slideLink:hover {
+  opacity: 0.6;
+}
+
+/* ------- FIXED CORNER LABELS ------- */
+.cornerLabel {
+  position: absolute;
+  bottom: 4.5vh;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  z-index: 30;
+  pointer-events: none;
+}
+
+.labelLeft {
+  left: 5vw;
+}
+
+.labelRight {
+  right: 5vw;
+}
